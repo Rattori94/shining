@@ -20,19 +20,12 @@ function scripts() {
 }
 
 function watchFiles() {
-    gulp.watch(
-        './src/styles/**/*.scss',
-        styles
-    );
-
-    gulp.watch(
-        './src/scripts/*.js',
-        scripts
-    );
+    gulp.watch('./src/styles/**/*.scss', styles);
+    gulp.watch('./src/scripts/*.js', scripts);
 }
 
-exports.default = gulp.parallel(
-    styles,
-    scripts,
-    watchFiles
-);
+const build = gulp.parallel(styles, scripts);
+
+exports.build = build;
+exports.watch = watchFiles;
+exports.default = build;
