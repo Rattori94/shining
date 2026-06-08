@@ -1,64 +1,55 @@
-@use 'variaveis';
+@use 'variables';
 
 .header {
-    position: sticky;
+    position: fixed;
     top: 0;
     left: 0;
-    background-color: variaveis.$corDeFundo;
-    transition: background-color opacity .5s ease;
-    z-index: 1;
+    width: 100%;
+    z-index: 999;
 
-    &--is-hidden {
-        background-color: transparent;
-        transition: background-color opacity .5s ease;
+    transition: background-color .5s ease;
 
-        .header {
-            &__logo, &__links__item:first-child {
-                opacity: 0;
-                visibility: hidden;
-                transition: opacity .5s ease;
-            }
-        }
+    &--is-visible {
+        background-color: variables.$headerColor;
     }
 
     &__container {
-        padding: 8px 36px;
         display: flex;
         justify-content: space-between;
+        align-items: center;
 
-        @media (max-width: 768px) {
-            padding: 0 12px 0 20px;
-        }
+        padding: 24px 5vw;
     }
 
     &__logo {
-        max-width: 80px;
-        width: 100%;
-        margin: 5px;
-        transition: opacity .5s ease;
-
-        @media (max-width: 768px) {
-            max-width: 64px;
-        }
+        font-family: 'Cinzel', serif;
+        color: variables.$secondaryColor;
+        font-size: 32px;
     }
 
     &__links {
         display: flex;
+        gap: 24px;
 
-        &__item {
-            margin: 5px;
-            transition: opacity .5s ease;
+        a {
+            text-decoration: none;
+            color: white;
+            transition: .3s;
+
+            &:hover {
+                color: variables.$secondaryColor;
+            }
         }
     }
 
-    .button {
-        height: 50px;
+    @media (max-width: variables.$mobile) {
+        &__container {
+            flex-direction: column;
+            gap: 16px;
+        }
 
-        @media (max-width: 768px) {
-            font-size: 13px;
-            padding: 8px 11px;
-            height: 40px;
-            letter-spacing: 0;
+        &__logo {
+            font-size: 24px;
         }
     }
 }

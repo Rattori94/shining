@@ -1,0 +1,23 @@
+@use 'variables';
+
+.about {
+    padding: 80px 5vw;
+
+    &__container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+    }
+
+    img {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    @media (max-width: variables.$mobile) {
+        &__container {
+            grid-template-columns: 1fr;
+        }
+    }
+}

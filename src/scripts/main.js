@@ -1,66 +1,198 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const buttons = document.querySelectorAll('[data-tab-button]');
-    const questions = document.querySelectorAll('[data-faq-question]');
 
-    const heroSection = document.querySelector('.hero');
-    const heroHeight = heroSection.clientHeight;
+    initializeTabs();
+    initializeFaq();
+    initializeHeader();
+    initializeSmoothScroll();
 
-    window.addEventListener('scroll', function() {
-        const currentPosition = window.scrollY;
+});
 
-        if (currentPosition < heroHeight) {
-            showHeaderElements();
-        } else {
-            hideHeaderElements();
-}
-    })
+function initializeTabs() {
 
-    for (let i = 0; i < buttons.length; i++) {
-        buttons[i].addEventListener('click', function(button) {
-            const targetTab = button.target.dataset.tabButton;
-            const tab = document.querySelector(`[data-tab-id=${targetTab}]`);
+    const buttons =
+        document.querySelectorAll('[data-tab-button]');
+
+    buttons.forEach(button => {
+
+        button.addEventListener('click', function() {
+
+            const targetTab =
+                button.dataset.tabButton;
+
             hideAllTabs();
-            tab.classList.add('shows__list--is-active');
-            removeActiveButton();
-            button.target.classList.add('shows__tabs__button--is-active');
+            removeActiveButtons();
 
-        })
-    }
+            const tab =
+                document.querySelector(
+                    `[data-tab-id="${targetTab}"]`
+                );
 
-    for (let i = 0; i < questions.length; i ++) {
-        questions[i].addEventListener('click', openOrCloseAnswer);
-    }
-})
+            if (tab) {
+                tab.classList.add(
+                    'tabs__content--is-active'
+                );
+            }
 
-function showHeaderElements() {
-    const header = document.querySelector('header');
-    header.classList.remove('header--is-hidden');
-}
+            button.classList.add(
+                'tabs__buttons__button--is-active'
+            );
+        });
 
-function hideHeaderElements() {
-    const header = document.querySelector('header');
-    header.classList.add('header--is-hidden');
-}
+    });
 
-function openOrCloseAnswer(element) {
-    const classe = 'faq__questions__item--is-open';
-    const fatherElement = element.target.parentNode;
-
-    fatherElement.classList.toggle(classe);
-}
-
-function removeActiveButton() {
-    const buttons = document.querySelectorAll('[data-tab-button]');
-
-    for (let i = 0; i < buttons.length; i++) {
-        buttons[i].classList.remove('shows__tabs__button--is-active');
-    }
 }
 
 function hideAllTabs() {
-    const tabsContainer = document.querySelectorAll('[data-tab-id]');
 
-    for (let i = 0; i < tabsContainer.length; i++) {
-        tabsContainer[i].classList.remove('shows__list--is-active');
+    const tabs =
+        document.querySelectorAll('[data-tab-id]');
+
+    tabs.forEach(tab => {
+
+        tab.classList.remove(
+            'tabs__content--is-active'
+        );
+
+    });
+
+}
+
+function removeActiveButtons() {
+
+    const buttons =
+        document.querySelectorAll('[data-tab-button]');
+
+    buttons.forEach(button => {
+
+        button.classList.remove(
+            'tabs__buttons__button--is-active'
+        );
+
+    });
+
+}
+
+function initializeFaq() {
+
+    const questions =
+        document.querySelectorAll(
+            '[data-faq-question]'
+        );
+
+    questions.forEach(question => {
+
+        question.addEventListener(
+            'click',
+            openOrCloseAnswer
+        );
+
+    });
+
+}
+
+function openOrCloseAnswer(event) {
+
+    const question =
+        event.target;
+
+    const answer =
+        question.nextElementSibling;
+
+    const answers =
+        document.querySelectorAll(
+            '.faq__questions__answer'
+        );
+
+    answers.forEach(item => {
+
+        if (item !== answer) {
+
+            item.style.display = 'none';
+
+        }
+
+    });
+
+    if (
+        answer.style.display === 'block'
+    ) {
+
+        answer.style.display = 'none';
+
+    } else {
+
+        answer.style.display = 'block';
+
     }
+
+}
+
+function initializeHeader() {
+
+    const heroSection =
+        document.querySelector('.hero');
+
+    const header =
+        document.querySelector('.header');
+
+    window.addEventListener('scroll', function() {
+
+        const heroHeight =
+            heroSection.clientHeight;
+
+        if (
+            window.scrollY >
+            heroHeight - 100
+        ) {
+
+            header.classList.add(
+                'header--is-visible'
+            );
+
+        } else {
+
+            header.classList.remove(
+                'header--is-visible'
+            );
+
+        }
+
+    });
+
+}
+
+function initializeSmoothScroll() {
+
+    const links =
+        document.querySelectorAll(
+            '.header a'
+        );
+
+    links.forEach(link => {
+
+        link.addEventListener(
+            'click',
+            function(event) {
+
+                event.preventDefault();
+
+                const target =
+                    document.querySelector(
+                        this.getAttribute('href')
+                    );
+
+                if (target) {
+
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                }
+
+            }
+        );
+
+    });
+
 }

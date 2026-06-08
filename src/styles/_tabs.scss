@@ -1,0 +1,54 @@
+@use 'variables';
+
+.tabs {
+    padding: 80px 5vw;
+
+    &__buttons {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+
+        &__button {
+            background: none;
+            border: none;
+            color: #fff;
+
+            cursor: pointer;
+
+            margin: 0 16px 16px;
+            padding-bottom: 8px;
+
+            font-size: 18px;
+
+            border-bottom: 4px solid transparent;
+
+            &--is-active {
+                border-color: variables.$secondaryColor;
+            }
+        }
+    }
+
+    &__content {
+        display: none;
+
+        grid-template-columns: 40% 60%;
+        gap: 40px;
+        align-items: center;
+
+        &--is-active {
+            display: grid;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+        }
+    }
+
+    @media (max-width: variables.$mobile) {
+        &__content {
+            grid-template-columns: 1fr;
+        }
+    }
+}
